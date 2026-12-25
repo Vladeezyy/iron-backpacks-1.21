@@ -9,7 +9,7 @@ import gr8pefish.ironbackpacks.api.IronBackpacksAPI;
 import gr8pefish.ironbackpacks.core.RegistrarIronBackpacks;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
 
 /** Recipe load condition {@code ironbackpacks:upgrade_enabled} (see the NeoForge one): the upgrade is registered. */
@@ -26,7 +26,7 @@ public record UpgradeEnabledCondition(Identifier upgrade) implements ResourceCon
     }
 
     @Override
-    public boolean test(@Nullable RegistryOps.RegistryInfoLookup registryLookup) {
+    public boolean test(@Nullable HolderGetter.Provider registryLookup) {
         return !IronBackpacksAPI.getUpgrade(upgrade).isNull();
     }
 }

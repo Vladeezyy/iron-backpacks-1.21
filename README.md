@@ -1,7 +1,7 @@
-# Iron Backpacks for Minecraft 1.21.1 (NeoForge and Fabric)
+# Iron Backpacks for Minecraft 1.21.1 and 26.4 (NeoForge and Fabric)
 
 An unofficial port of [Iron Backpacks](https://github.com/gr8pefish/IronBackpacks) by gr8pefish and contributors
-from Minecraft 1.12.2 (version 3.0.8) to **Minecraft 1.21.1** on **NeoForge 21.1** and **Fabric**.
+from Minecraft 1.12.2 (version 3.0.8) to **Minecraft 1.21.1** and **26.4** on **NeoForge** and **Fabric**.
 
 The port keeps the 1.12.2 behaviour, numbers, textures, sounds and translations (plus Russian, Ukrainian and Portuguese (Brazil) ones, and
 the German and Spanish strings 1.12.2 lacked). The 1.12.2 source is the
@@ -12,6 +12,7 @@ specification; every difference is listed in [PORTLOG.md](PORTLOG.md).
 
 | Version | Loader | Requires | Notes |
 |---|---|---|---|
+| 1.0.3+26.4.1 | NeoForge / Fabric | Minecraft 26.4 or 26.4.1, NeoForge 26.4.0.34-beta+ / Fabric Loader 0.20.1+ and Fabric API | the same as 1.0.3+1.21.1 |
 | 1.0.3+1.21.1 | NeoForge / Fabric | the same | fixes of the original's dupes and lost contents (see below) |
 | 1.0.2+1.21.1 | NeoForge / Fabric | NeoForge 21.1.197+ / Fabric Loader 0.16.14+ and Fabric API | faster backpack rendering, lighter models |
 | 1.0.1+1.21.1 | NeoForge / Fabric | the same | the Fabric version |

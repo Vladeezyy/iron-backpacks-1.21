@@ -1,5 +1,7 @@
 package gr8pefish.ironbackpacks.client.gui;
 
+import net.minecraft.client.gui.GuiPipeline;
+
 import javax.annotation.Nonnull;
 
 import com.google.common.base.Preconditions;
@@ -7,7 +9,6 @@ import com.google.common.base.Preconditions;
 import gr8pefish.ironbackpacks.container.ContainerBackpack;
 import gr8pefish.ironbackpacks.core.RegistrarIronBackpacks;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -42,7 +43,7 @@ public class GuiBackpack extends AbstractContainerScreen<ContainerBackpack> {
     }
 
     @Override
-    protected void extractLabels(@Nonnull GuiGraphicsExtractor g, int mouseX, int mouseY) {
+    protected void extractLabels(@Nonnull GuiGraphicsExtractor g) {
         // 26.x text colours are ARGB: an alpha of 0 is invisible
         g.text(font, container.getName(), container.getBorderSide() + 1, 6, 0xFF404040, false);
         int invTitleX = container.getPlayerInvXOffset() + 1;
@@ -52,7 +53,7 @@ public class GuiBackpack extends AbstractContainerScreen<ContainerBackpack> {
 
     /** 1.12 GuiTextureResource.drawQuad: part of the 512x512 texture, unscaled. */
     private static void quad(GuiGraphicsExtractor g, int x, int y, int u, int v, int w, int h) {
-        g.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_TEX, x, y, u, v, w, h, TEX_WIDTH, TEX_HEIGHT);
+        g.blit(GuiPipeline.TEXTURED, CONTAINER_TEX, x, y, u, v, w, h, TEX_WIDTH, TEX_HEIGHT);
     }
 
     /*
@@ -60,8 +61,8 @@ public class GuiBackpack extends AbstractContainerScreen<ContainerBackpack> {
      * TODO: Make bottom area sides "full" when >9 columns wide
      */
     @Override
-    public void extractBackground(@Nonnull GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(g, mouseX, mouseY, partialTicks);
+    public void extractBackground(@Nonnull GuiGraphicsExtractor g) {
+        super.extractBackground(g);
         int x = leftPos;
         int y = topPos;
 

@@ -3,6 +3,7 @@ package gr8pefish.ironbackpacks.fabric;
 import gr8pefish.ironbackpacks.IronBackpacks;
 import gr8pefish.ironbackpacks.client.ClientEventHandler;
 import gr8pefish.ironbackpacks.client.gui.GuiBackpack;
+import gr8pefish.ironbackpacks.container.ContainerBackpack;
 import gr8pefish.ironbackpacks.core.RegistrarIronBackpacks;
 import gr8pefish.ironbackpacks.network.MessageSetEquippedBackpack;
 import net.fabricmc.api.ClientModInitializer;
@@ -14,8 +15,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import gr8pefish.ironbackpacks.client.ClientRecipes;
 import gr8pefish.ironbackpacks.client.ItemModelProperties;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.color.item.ItemTintSources;
-import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.client.gui.screens.MenuScreens;
 
@@ -29,11 +31,13 @@ public class IronBackpacksFabricClient implements ClientModInitializer {
         KeyMappingHelper.registerKeyMapping(ClientEventHandler.KEY_EQUIP);
         KeyMappingHelper.registerKeyMapping(ClientEventHandler.KEY_OPEN);
         ClientTickEvents.END_CLIENT_TICK.register(ClientEventHandler::onClientTick);
-        MenuScreens.register(RegistrarIronBackpacks.BACKPACK_MENU.get(), GuiBackpack::new);
-        // the item model properties and the dye tint of assets/ironbackpacks/items/*.json (the mappers are opened by Fabric API)
-        SelectItemModelProperties.ID_MAPPER.put(ItemModelProperties.VARIANT_ID, ItemModelProperties.Variant.TYPE);
-        SelectItemModelProperties.ID_MAPPER.put(ItemModelProperties.UPGRADE_ID, ItemModelProperties.Upgrade.TYPE);
-        ItemTintSources.ID_MAPPER.put(ItemModelProperties.COLOR_ID, ItemModelProperties.BackpackColor.MAP_CODEC);
+        // 26.4: screens, item tints and item model properties are entries of client registries
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(RegistrarIronBackpacks.BACKPACK_MENU.get()),
+                (MenuScreens.ScreenConstructor<ContainerBackpack, GuiBackpack>) GuiBackpack::new);
+        // the item model properties and the dye tint of assets/ironbackpacks/items/*.json
+        Registry.register(BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, ItemModelProperties.VARIANT_ID, ItemModelProperties.Variant.TYPE);
+        Registry.register(BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, ItemModelProperties.UPGRADE_ID, ItemModelProperties.Upgrade.TYPE);
+        Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, ItemModelProperties.COLOR_ID, ItemModelProperties.BackpackColor.MAP_CODEC);
         ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) -> ClientRecipes.received(recipes.recipes().stream().map(RecipeHolder::value).toList()));
         ClientPlayNetworking.registerGlobalReceiver(MessageSetEquippedBackpack.TYPE, (message, context) -> MessageSetEquippedBackpack.handle(message));
         // the blacklist with every mod's items (1.12 CommonProxy.init)

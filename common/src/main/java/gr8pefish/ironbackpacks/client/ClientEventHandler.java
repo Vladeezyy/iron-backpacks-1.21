@@ -49,6 +49,6 @@ public class ClientEventHandler {
     /** 1.12 FontRenderer.listFormattedStringToWidth. */
     public static List<Component> wrap(Component text, int width) {
         return Minecraft.getInstance().font.getSplitter().splitLines(text, width, Style.EMPTY).stream()
-                .map(line -> (Component) Component.literal(line.getString())).toList();
+                .map(line -> (Component) Component.literal(line.getString(Integer.MAX_VALUE))).toList();
     }
 }

@@ -342,7 +342,7 @@ public class ContainerBackpack extends AbstractContainerMenu {
         int yOffset = 1 + getBorderTop();
         for (int y = 0; y < backpackSize.getRows(); y++, yOffset += 18)
             for (int x = 0; x < backpackSize.getColumns(); x++)
-                addSlot(new Slot(itemHandler, x + y * backpackSize.getColumns(), xOffset + x * 18, yOffset));
+                addSlot(new Slot(itemHandler, x + y * backpackSize.getColumns(), xOffset + x * 18, yOffset, Slot.Section.CONTAINER));
     }
 
     /**
@@ -359,12 +359,12 @@ public class ContainerBackpack extends AbstractContainerMenu {
         //Inventory
         for (int y = 0; y < 3; y++, yOffset += 18)
             for (int x = 0; x < 9; x++)
-                addSlot(new Slot(inventoryPlayer, x + y * 9 + 9, xOffset + x * 18, yOffset));
+                addSlot(new Slot(inventoryPlayer, x + y * 9 + 9, xOffset + x * 18, yOffset, Slot.Section.INVENTORY));
 
         //Hotbar
         yOffset += getBufferHotbar();
         for (int x = 0; x < 9; x++) {
-            Slot slot = addSlot(new Slot(inventoryPlayer, x, xOffset + x * 18, yOffset) {
+            Slot slot = addSlot(new Slot(inventoryPlayer, x, xOffset + x * 18, yOffset, Slot.Section.HOTBAR) {
                 @Override
                 public boolean mayPickup(@Nonnull final Player playerIn) {
                     ItemStack slotStack = getItem();

@@ -107,7 +107,7 @@ public class ColorBackpackRecipe extends ShapedRecipe {
         if (stack.isEmpty()) return BackpackInfo.NO_COLOR; //Error, return no color
         if (stack.is(Items.WATER_BUCKET)) return BackpackInfo.NO_COLOR; //Wash away color
         DyeColor dye = ColorUtil.dyeColorOf(stack);
-        return dye == null ? BackpackInfo.NO_COLOR : dye.getTextureDiffuseColor() & 0xFFFFFF; //Get dye RGB color and return it if possible, otherwise return no color
+        return dye == null ? BackpackInfo.NO_COLOR : ColorUtil.dyeRgb(dye); //Get dye RGB color and return it if possible, otherwise return no color
     }
 
     /**

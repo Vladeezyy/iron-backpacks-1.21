@@ -194,17 +194,17 @@ public final class IBGameTests {
         info.getInventory().setStackInSlot(3, new ItemStack(Items.STONE, 9));
         IronBackpacksAPI.applyPackInfo(basic, info);
         ItemStack red = craft(helper, 2, 1, basic, new ItemStack(Items.DYE.red()));
-        check(helper, BackpackInfo.getColor(red) == (DyeColor.RED.getTextureDiffuseColor() & 0xFFFFFF), "red " + BackpackInfo.getColor(red));
+        check(helper, BackpackInfo.getColor(red) == gr8pefish.ironbackpacks.util.ColorUtil.dyeRgb(DyeColor.RED), "red " + BackpackInfo.getColor(red));
         check(helper, BackpackInfo.fromStack(red).getInventory().getStackInSlot(3).getCount() == 9, "items kept");
         ItemStack washed = craft(helper, 2, 1, red, new ItemStack(Items.WATER_BUCKET));
         check(helper, !washed.isEmpty() && BackpackInfo.getColor(washed) == -1, "washed");
         check(helper, !craft(helper, 2, 1, pack("iron", BackpackSpecialty.UPGRADE), new ItemStack(Items.DYE.blue())).isEmpty(), "iron can be dyed");
         // 1.12.2 couldn't dye gold / diamond backpacks (PACK_BASIC typo); the port fixes it
         ItemStack gold = craft(helper, 2, 1, pack("gold", BackpackSpecialty.STORAGE), new ItemStack(Items.DYE.blue()));
-        check(helper, BackpackInfo.getColor(gold) == (DyeColor.BLUE.getTextureDiffuseColor() & 0xFFFFFF)
+        check(helper, BackpackInfo.getColor(gold) == gr8pefish.ironbackpacks.util.ColorUtil.dyeRgb(DyeColor.BLUE)
                 && BackpackInfo.fromStack(gold).getVariant().getBackpackType().getIdentifier().getPath().equals("gold"), "gold dyed");
         ItemStack diamond = craft(helper, 2, 1, pack("diamond", BackpackSpecialty.UPGRADE), new ItemStack(Items.DYE.green()));
-        check(helper, BackpackInfo.getColor(diamond) == (DyeColor.GREEN.getTextureDiffuseColor() & 0xFFFFFF)
+        check(helper, BackpackInfo.getColor(diamond) == gr8pefish.ironbackpacks.util.ColorUtil.dyeRgb(DyeColor.GREEN)
                 && BackpackInfo.fromStack(diamond).getVariant().getBackpackSpecialty() == BackpackSpecialty.UPGRADE, "diamond dyed");
         helper.succeed();
     }

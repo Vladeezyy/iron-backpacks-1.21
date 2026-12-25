@@ -59,11 +59,11 @@ dependencies {
     // (Accessories with its Curios compatibility layer, the usual modpack setup)
     def compatMods = (project.findProperty('compatMods') ?: '').split(',').findAll { it }
     if ('curios' in compatMods) {
-        localRuntime "maven.modrinth:curios:17.0.0-beta.3+26.3"
+        localRuntime "maven.modrinth:curios:18.0.0-beta.2+26.4"
     }
     if ('accessories' in compatMods) {
-        // no Accessories release for Minecraft 26.x yet (checked on Modrinth 2026-10-19)
-        throw new GradleException('Accessories has no release for Minecraft 26.3')
+        // no Accessories release for Minecraft 26.x yet (checked on Modrinth 2026-12-25)
+        throw new GradleException('Accessories has no release for Minecraft 26.4')
     }
 }
 

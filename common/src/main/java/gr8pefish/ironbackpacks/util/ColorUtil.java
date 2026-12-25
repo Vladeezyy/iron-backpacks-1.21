@@ -7,6 +7,11 @@ import net.minecraft.world.item.ItemStack;
 
 public class ColorUtil {
 
+    /** The dye's own colour as RGB (26.4: DyeColor has no colours any more, the same values are in CommonColors). */
+    public static int dyeRgb(@Nonnull net.minecraft.world.item.DyeColor dye) {
+        return net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(dye) & 0xFFFFFF;
+    }
+
     /**
      * The dye colour of a stack: a dye item, or anything in a {@code c:dyes/<colour>} tag (1.12 DyeUtils.colorFromStack
      * with the ore dictionary; NeoForge's DyeColor.getColor does the same, Fabric has nothing like it). Null if none.

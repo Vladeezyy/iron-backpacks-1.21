@@ -13,13 +13,16 @@ import gr8pefish.ironbackpacks.container.ContainerBackpack;
 import gr8pefish.ironbackpacks.platform.IPlatform;
 import net.minecraft.core.Registry;
 import net.minecraft.network.Connection;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -111,7 +114,23 @@ public class NeoForgePlatform implements IPlatform {
 
     @Override
     public void openBackpackMenu(ServerPlayer player, MenuProvider provider, ContainerBackpack.OpenData data) {
-        player.openMenu(provider, buf -> ContainerBackpack.OpenData.STREAM_CODEC.encode(buf, data));
+        // 26.4: the extra data comes from the provider (no openMenu with a writer any more)
+        player.openMenu(new MenuProvider() {
+            @Override
+            public Component getDisplayName() {
+                return provider.getDisplayName();
+            }
+
+            @Override
+            public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player opener) {
+                return provider.createMenu(containerId, inventory, opener);
+            }
+
+            @Override
+            public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buf) {
+                ContainerBackpack.OpenData.STREAM_CODEC.encode(buf, data);
+            }
+        });
     }
 
     @Override

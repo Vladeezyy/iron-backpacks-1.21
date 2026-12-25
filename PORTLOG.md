@@ -120,3 +120,14 @@ Open issues of gr8pefish/IronBackpacks (42) read; those of 1.12.2 that the port 
   JEI and the hotbar look the same as without Curios.
 - Accessories has no release for Minecraft 26.x (Modrinth, 2026-10-19), so `-PcompatMods=accessories` stops the build
   with that message instead of pulling the 1.21.1 jars.
+
+## 2026-12-25 — Minecraft 26.4 (branch `mc/26.4`)
+Built against 26.4.1: NeoForge 26.4.1.5-beta, Fabric API 0.170.1 / Loader 0.20.1, JEI 32.5; the jars take 26.4 and 26.4.1.
+- The screen, the item tint and the item model properties are entries of client registries. NeoForge's `RegisterEvent`
+  comes once per registry, the first ones before the menu type exists, so the screen checks the registry key first.
+- Dye colours: `CommonColors.TEXTURE_TINT_COLORS` (the same values; `DyeColor.getTextureDiffuseColor` is gone).
+- NeoForge opens the menu with `MenuProvider.writeClientSideData` instead of `openMenu(provider, writer)`.
+- Slots name their section (container, inventory, hotbar).
+- `-PcompatMods=curios` runs Curios 18.0.0-beta.2+26.4; Accessories has no 26.x release (Modrinth, 2026-12-25).
+- 21 GameTests on NeoForge 26.4.1 and 26.4, Fabric 26.4.1, with the Fabric release jar and with Curios; the scene screenshots match 26.3 on both
+  loaders.

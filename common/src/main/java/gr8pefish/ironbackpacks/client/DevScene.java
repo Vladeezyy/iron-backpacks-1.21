@@ -192,12 +192,12 @@ public final class DevScene {
         var inv = player.getInventory();
         inv.clearContent();
         inv.setItem(0, filled(pack("basic", BackpackSpecialty.NONE), -1, new ItemStack(Items.APPLE, 12), new ItemStack(Items.TORCH, 48)));
-        inv.setItem(1, filled(pack("iron", BackpackSpecialty.STORAGE), DyeColor.RED.getTextureDiffuseColor() & 0xFFFFFF,
+        inv.setItem(1, filled(pack("iron", BackpackSpecialty.STORAGE), gr8pefish.ironbackpacks.util.ColorUtil.dyeRgb(DyeColor.RED),
                 new ItemStack(Items.IRON_INGOT, 32), new ItemStack(Items.COAL, 64), new ItemStack(Items.REDSTONE, 40)));
-        inv.setItem(2, filled(pack("iron", BackpackSpecialty.UPGRADE), DyeColor.LIGHT_BLUE.getTextureDiffuseColor() & 0xFFFFFF, new ItemStack(Items.BREAD, 16)));
-        inv.setItem(3, filled(pack("gold", BackpackSpecialty.STORAGE), DyeColor.LIME.getTextureDiffuseColor() & 0xFFFFFF, new ItemStack(Items.GOLD_INGOT, 20), new ItemStack(Items.DIAMOND, 3)));
+        inv.setItem(2, filled(pack("iron", BackpackSpecialty.UPGRADE), gr8pefish.ironbackpacks.util.ColorUtil.dyeRgb(DyeColor.LIGHT_BLUE), new ItemStack(Items.BREAD, 16)));
+        inv.setItem(3, filled(pack("gold", BackpackSpecialty.STORAGE), gr8pefish.ironbackpacks.util.ColorUtil.dyeRgb(DyeColor.LIME), new ItemStack(Items.GOLD_INGOT, 20), new ItemStack(Items.DIAMOND, 3)));
         inv.setItem(4, filled(pack("gold", BackpackSpecialty.UPGRADE), -1, new ItemStack(Items.OAK_LOG, 64)));
-        inv.setItem(5, filled(pack("diamond", BackpackSpecialty.STORAGE), DyeColor.PURPLE.getTextureDiffuseColor() & 0xFFFFFF, new ItemStack(Items.EMERALD, 9), new ItemStack(Items.ENDER_PEARL, 16)));
+        inv.setItem(5, filled(pack("diamond", BackpackSpecialty.STORAGE), gr8pefish.ironbackpacks.util.ColorUtil.dyeRgb(DyeColor.PURPLE), new ItemStack(Items.EMERALD, 9), new ItemStack(Items.ENDER_PEARL, 16)));
         inv.setItem(6, packWithUpgrades());
         inv.setItem(7, upgrade("damage_bar"));
         inv.setItem(8, new ItemStack(RegistrarIronBackpacks.UPGRADE.get()));
@@ -218,19 +218,14 @@ public final class DevScene {
         server(mc, p -> p.getInventory().setSelectedSlot(slot));
     }
 
+    /** 26.4: selectTab only finds the tabs of the open page; a new screen opens on the page of the selected tab. */
     private static void selectTab(Minecraft mc) {
-        if (!(mc.gui.screen() instanceof CreativeModeInventoryScreen screen)) return;
+        if (!(mc.gui.screen() instanceof CreativeModeInventoryScreen)) return;
         try {
-            var method = CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab", net.minecraft.world.item.CreativeModeTab.class);
-            method.setAccessible(true);
-            // Fabric pages the tabs (FabricCreativeInventoryScreen.switchToPage): go to the one with ours first
-            try {
-                int page = (int) screen.getClass().getMethod("getPage", net.minecraft.world.item.CreativeModeTab.class).invoke(screen, RegistrarIronBackpacks.TAB_IB.get());
-                screen.getClass().getMethod("switchToPage", int.class).invoke(screen, page);
-            } catch (NoSuchMethodException notFabric) {
-                // NeoForge selects the tab and its page
-            }
-            method.invoke(screen, RegistrarIronBackpacks.TAB_IB.get());
+            var field = CreativeModeInventoryScreen.class.getDeclaredField("selectedTab");
+            field.setAccessible(true);
+            field.set(null, RegistrarIronBackpacks.TAB_IB.get());
+            mc.gui.setScreen(new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), true));
         } catch (ReflectiveOperationException e) {
             IronBackpacks.LOGGER.warn("[scene] could not select the creative tab", e);
         }
@@ -276,8 +271,8 @@ public final class DevScene {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-            super.extractRenderState(g, mouseX, mouseY, partialTick);
+        public void extractRenderState(GuiGraphicsExtractor g) {
+            super.extractRenderState(g);
             g.item(stack, width / 2 - 100, height / 2 - 40);
             g.itemDecorations(font, stack, width / 2 - 100, height / 2 - 40);
             g.setTooltipForNextFrame(font, stack, width / 2 - 80, height / 2 - 40);
@@ -296,11 +291,11 @@ public final class DevScene {
         }
 
         private static ItemStack dyed(String type, BackpackSpecialty specialty, DyeColor color) {
-            return filled(pack(type, specialty), color.getTextureDiffuseColor() & 0xFFFFFF);
+            return filled(pack(type, specialty), gr8pefish.ironbackpacks.util.ColorUtil.dyeRgb(color));
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        public void extractRenderState(GuiGraphicsExtractor g) {
             g.fill(0, 0, width, height, 0xFF20242C);
             ItemStack[][] rows = {
                     {pack("basic", BackpackSpecialty.NONE), pack("iron", BackpackSpecialty.STORAGE), pack("iron", BackpackSpecialty.UPGRADE),
