@@ -1,7 +1,7 @@
 # Iron Backpacks for Minecraft 1.21.1 and 26.x (NeoForge and Fabric)
 
 An unofficial port of [Iron Backpacks](https://github.com/gr8pefish/IronBackpacks) by gr8pefish and contributors
-from Minecraft 1.12.2 (version 3.0.8) to **Minecraft 1.21.1, 26.1.2, 26.2 and 26.3** on **NeoForge** and **Fabric**.
+from Minecraft 1.12.2 (version 3.0.8) to **Minecraft 1.21.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1** on **NeoForge** and **Fabric**.
 
 The port keeps the 1.12.2 behaviour, numbers, textures, sounds and translations (plus Russian, Ukrainian and Portuguese (Brazil) ones, and
 the German and Spanish strings 1.12.2 lacked). The 1.12.2 source is the
@@ -12,6 +12,7 @@ specification; every difference is listed in [PORTLOG.md](PORTLOG.md).
 
 | Version | Loader | Requires | Notes |
 |---|---|---|---|
+| 1.0.3+26.4.1 | NeoForge / Fabric | Minecraft 26.4 or 26.4.1, NeoForge 26.4.0.34-beta+ / Fabric Loader 0.20.1+ and Fabric API, Java 25 | the same as 1.0.3+26.3 |
 | 1.0.3+26.3 | NeoForge / Fabric | NeoForge 26.3.0.94+ / Fabric Loader 0.19.5+ and Fabric API 0.164+, Java 25 | first 26.x versions |
 | 1.0.3+26.2 | NeoForge / Fabric | NeoForge 26.2.0.93+ / Fabric Loader 0.19.5+ and Fabric API 0.161+, Java 25 | |
 | 1.0.3+26.1.2 | NeoForge / Fabric | NeoForge 26.1.2.122+ / Fabric Loader 0.19.5+ and Fabric API 0.155.3+, Java 25 | |
@@ -51,8 +52,9 @@ Report bugs of this port [here](https://github.com/Vladeezyy/iron-backpacks-1.21
 | `mc/26.1.2` | 26.1.2 | 25 (also for Gradle: Fabric Loom 1.18) |
 | `mc/26.2` | 26.2 | 25 |
 | `mc/26.3` | 26.3 | 25 |
+| `mc/26.4` | 26.4, 26.4.1 | 25 |
 
-Each `mc/*` branch is the port commit on top of the previous one (`main` → `mc/26.1.2` → `mc/26.2` → `mc/26.3`); fixes
+Each `mc/*` branch is the port commit on top of the previous one (`main` → `mc/26.1.2` → `mc/26.2` → `mc/26.3` → `mc/26.4`); fixes
 for every version go into `main` first. What changed for 26.x is in [PORTLOG.md](PORTLOG.md).
 
 ## License and credits
